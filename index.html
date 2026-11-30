@@ -70,7 +70,18 @@ p{margin:0}
 .hero-stage .phone{margin-bottom:0;width:270px}
 .hero-caption{margin-top:24px;font-family:"Archivo",sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink)}
 .hero-caption em{font-style:normal;color:var(--orange)}
-.preview{text-align:center;padding-top:56px}
+.preview{text-align:center;padding-top:56px;position:relative}
+
+/* floating coins */
+.float-coin{position:absolute;z-index:3;pointer-events:none}
+.float-coin img{display:block;width:100%;height:auto;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.c1{width:130px;right:5%;top:10%}
+.c1 img{rotate:14deg}
+.c2{width:150px;right:0;top:-34px}
+.c2 img{rotate:-12deg;animation-duration:6.5s}
+.c3{width:100px;left:0;top:-28px}
+.c3 img{rotate:18deg;animation-duration:4.5s;animation-delay:.8s}
 
 /* phone mockup — plain, normal portrait phone aspect ratio */
 .phone-wrap{display:flex;justify-content:center}
@@ -106,7 +117,7 @@ p{margin:0}
 .progress-note{font-size:.74rem;color:#F3D9A0;margin-top:7px}
 
 /* below-hero mega headline */
-.mega{padding:104px 0 16px;text-align:center}
+.mega{padding:104px 0 16px;text-align:center;position:relative}
 .mega h1,.mega h2{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:900;text-transform:uppercase;line-height:.98}
 .mega h1 em,.mega h2 em{font-style:normal;color:var(--orange)}
 .mega-sub{margin:22px auto 0;max-width:38em;font-size:1.12rem;color:var(--muted)}
@@ -144,7 +155,7 @@ input:focus{outline:2px solid var(--amber);outline-offset:2px;border-color:trans
 .status.success{background:var(--accent-soft);border:1px solid var(--amber);color:var(--ink)}
 .status.error{background:#FBE3D3;border:1px solid var(--orange);color:var(--brown)}
 /* sections */
-section.block{padding:80px 0;border-top:1px solid var(--line);margin-top:64px}
+section.block{padding:80px 0;border-top:1px solid var(--line);margin-top:64px;position:relative}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
 .tile{background:linear-gradient(160deg,var(--bg2),var(--accent-soft));border:1px solid var(--line);border-radius:16px;padding:28px}
 .tile .num{font-family:"IBM Plex Mono",monospace;color:var(--orange);font-weight:700;font-size:.85rem}
@@ -192,6 +203,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero-stage{margin-top:36px;padding:28px 12px 0}
   .hero-stage .phone{width:260px;border-radius:34px}
   .phone-screen{border-radius:26px}
+  .c1{width:84px;right:6%;top:-16px}
+  .c2{width:96px;top:-20px}
+  .c3{width:64px;top:-18px}
   .mega{padding:76px 0 8px}
   .mega h1,.mega h2{font-size:2rem}
   .mega-sub{font-size:1rem;margin-top:16px}
@@ -204,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .tile{padding:22px}
   footer{padding:32px 0 40px;margin-top:44px}
 }
-@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} }
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .btn{transition:none} .float-coin img{animation:none} }
 </style>
 </head>
 <body>
@@ -236,6 +250,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <!-- PHONE PREVIEW -->
   <div class="wrap preview">
+    <div class="float-coin c1"><img src="coin-orange-tilted.png" alt="" aria-hidden="true"></div>
     <div class="hero-stage" aria-label="Preview of a member referral code on a phone">
       <div class="phone">
         <div class="phone-screen">
@@ -335,6 +350,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <!-- HOW IT WORKS -->
   <section class="block" id="how">
+    <div class="float-coin c2"><img src="coin-orange-front.png" alt="" aria-hidden="true"></div>
     <div class="wrap">
       <p class="mono" style="color:var(--accent)">How it works</p>
       <h2 style="margin-top:10px">3 steps. Set it up once,<br>then it runs itself.</h2>
@@ -364,6 +380,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   <!-- PRICING -->
   <section class="block" id="pricing">
+    <div class="float-coin c3"><img src="coin-orange-tilted.png" alt="" aria-hidden="true"></div>
     <div class="wrap">
       <p class="mono" style="color:var(--accent)">Pricing</p>
       <h2 style="margin-top:10px">Two plans. Both start free<br>for 7 days.</h2>
